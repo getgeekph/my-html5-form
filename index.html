@@ -2,112 +2,392 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Online Contact Form</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Blessing | Baptism RSVP</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f4f8;
-      margin: 0;
-      padding: 30px 15px;
-    }
+body {
+  margin: 0;
+  padding: 25px 15px;
+  font-family: Georgia, serif;
+  background: #edf5fc;
+  color: #42566b;
+}
 
-    .container {
-      max-width: 500px;
-      margin: auto;
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    }
+.container {
+  max-width: 560px;
+  margin: auto;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(74,115,155,.12);
+}
 
-    h2 {
-      text-align: center;
-      color: #222;
-    }
+.hero {
+  text-align: center;
+  padding: 38px 20px 25px;
+  background: linear-gradient(145deg,#d9edff,#f7fbff);
+}
 
-    label {
-      display: block;
-      margin-top: 16px;
-      font-weight: bold;
-    }
+.hero .stars {
+  font-size: 27px;
+  color: #85acd2;
+}
 
-    input, textarea, select {
-      width: 100%;
-      padding: 12px;
-      margin-top: 7px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 16px;
-    }
+.hero h1 {
+  font-size: 30px;
+  color: #5988b5;
+  font-weight: normal;
+  margin: 15px 0 8px;
+}
 
-    textarea {
-      min-height: 120px;
-    }
+.hero p {
+  font-style: italic;
+  line-height: 1.7;
+  margin: 8px 0;
+}
 
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 22px;
-      background: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 16px;
-      cursor: pointer;
-    }
+.content {
+  padding: 25px;
+}
 
-    button:hover {
-      background: #1d4ed8;
-    }
-  </style>
+.section-title {
+  color: #5988b5;
+  font-size: 22px;
+  text-align: center;
+  font-weight: normal;
+  margin: 8px 0 20px;
+}
+
+.invitation {
+  text-align: center;
+  padding: 18px;
+  background: #f5f9fd;
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.invitation img {
+  width: 100%;
+  max-height: 620px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: white;
+}
+
+.page-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.page-controls button {
+  width: auto;
+  padding: 9px 16px;
+  margin: 0;
+}
+
+.page-number {
+  font-size: 13px;
+  color: #6689aa;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 20px 0 10px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d1e1ef;
+  border-radius: 9px;
+  font-size: 16px;
+  background: #fbfdff;
+}
+
+.question {
+  background: #f5f9fd;
+  padding: 17px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.question label {
+  margin-top: 0;
+  line-height: 1.5;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 13px 0;
+  font-family: Arial, sans-serif;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.option input {
+  accent-color: #699ac7;
+  width: 18px;
+  height: 18px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #78a7d1;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #598ab7;
+}
+
+.submit-btn {
+  background: #598ab7;
+  font-weight: bold;
+  letter-spacing: .5px;
+}
+
+.footer {
+  text-align: center;
+  background: #edf5fc;
+  padding: 23px;
+  color: #7395b3;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width:400px) {
+  .hero h1 { font-size: 25px; }
+  .content { padding: 18px; }
+}
+</style>
 </head>
 
 <body>
 
 <div class="container">
 
-  <h2>Contact Us</h2>
+  <header class="hero">
+    <div class="stars">✧ ☆ ✧</div>
+    <h1>A Little Blessing from Heaven</h1>
+    <p>Celebrating a beautiful beginning</p>
+    <p>With love, we invite you to celebrate<br>
+    our little boy's Baptism Day.</p>
+    <div class="stars">♡</div>
+  </header>
 
-  <form action="https://formspree.io/f/mppdgkyr"
-        method="POST">
+  <main class="content">
 
-    <label for="name">Full Name</label>
-    <input type="text"
-           id="name"
-           name="name"
-           required>
+    <h2 class="section-title">Our Special Invitation</h2>
 
-    <label for="email">Email Address</label>
-    <input type="email"
-           id="email"
-           name="email"
-           required>
+    <div class="invitation">
+      <img id="invitationImage"
+           src="invitation-page-1.jpg"
+           alt="Baptism invitation page 1">
 
-    <label for="subject">Subject</label>
-    <select id="subject" name="subject" required>
-      <option value="">Select an option</option>
-      <option value="General Inquiry">General Inquiry</option>
-      <option value="Support">Support</option>
-      <option value="Feedback">Feedback</option>
-    </select>
+      <div class="page-controls">
+        <button type="button" id="prevPage"
+                onclick="changePage(-1)">← Previous</button>
 
-    <label for="message">Message</label>
-    <textarea id="message"
-              name="message"
-              required></textarea>
+        <span class="page-number" id="pageNumber">
+          Page 1 of 2
+        </span>
 
-    <button type="submit">Submit Form</button>
+        <button type="button" id="nextPage"
+                onclick="changePage(1)">Next →</button>
+      </div>
+    </div>
 
-  </form>
+    <h2 class="section-title">Kindly RSVP</h2>
+
+    <p style="text-align:center;line-height:1.7">
+      Your presence will make this special day
+      even more meaningful. Please let us know
+      if you can join us.
+    </p>
+
+    <form id="rsvpForm"
+          action="https://formspree.io/f/mppdgkyr"
+          method="POST">
+
+      <input type="hidden" name="_subject"
+             value="New Baptism RSVP">
+
+      <label for="guestName">Your Full Name</label>
+
+      <input type="text"
+             id="guestName"
+             name="Guest Name"
+             placeholder="Enter your full name"
+             required>
+
+      <div class="question">
+
+        <label>Will you attend the Baptism Rites (09:00 AM)?</label>
+
+        <label class="option">
+          <input type="radio"
+                 name="Baptism Rites"
+                 value="Yes"
+                 required
+                 onchange="handleRites()">
+          Yes, I'll be there!
+        </label>
+
+        <label class="option">
+          <input type="radio"
+                 name="Baptism Rites"
+                 value="No"
+                 onchange="handleRites()">
+          Sorry, I won't be able to attend.
+        </label>
+
+      </div>
+
+      <div id="followUp" class="hidden">
+
+        <div class="question">
+
+          <label>Will you be bringing a plus one?</label>
+
+          <label class="option">
+            <input type="radio"
+                   name="Plus One"
+                   value="Yes">
+            Yes
+          </label>
+
+          <label class="option">
+            <input type="radio"
+                   name="Plus One"
+                   value="No">
+            No
+          </label>
+
+        </div>
+
+        <div class="question">
+
+          <label>Will you attend the Baptism Reception (10:00 AM onwards)?</label>
+
+          <label class="option">
+            <input type="radio"
+                   name="Baptism Reception"
+                   value="Yes">
+            Yes, see you at the reception!
+          </label>
+
+          <label class="option">
+            <input type="radio"
+                   name="Baptism Reception"
+                   value="No">
+            No, I can only attend the rites.
+          </label>
+
+        </div>
+
+      </div>
+
+      <button type="submit" class="submit-btn">
+        SUBMIT MY RSVP ♡
+      </button>
+
+    </form>
+
+  </main>
+
+  <footer class="footer">
+    Thank you for being part of our little boy's
+    special day!<br>
+    With love and blessings ♡
+  </footer>
 
 </div>
+
+<script>
+let currentPage = 1;
+
+function changePage(direction) {
+  currentPage += direction;
+
+  if (currentPage < 1) currentPage = 1;
+  if (currentPage > 2) currentPage = 2;
+
+  document.getElementById("invitationImage").src =
+    currentPage === 1
+      ? "invitation-page-1.jpg"
+      : "invitation-page-2.jpg";
+
+  document.getElementById("invitationImage").alt =
+    "Baptism invitation page " + currentPage;
+
+  document.getElementById("pageNumber").textContent =
+    "Page " + currentPage + " of 2";
+
+  document.getElementById("prevPage").disabled =
+    currentPage === 1;
+
+  document.getElementById("nextPage").disabled =
+    currentPage === 2;
+}
+
+function handleRites() {
+  const answer = document.querySelector(
+    'input[name="Baptism Rites"]:checked'
+  ).value;
+
+  const followUp = document.getElementById("followUp");
+  const followUpInputs = followUp.querySelectorAll("input");
+
+  if (answer === "Yes") {
+    followUp.classList.remove("hidden");
+
+    followUpInputs.forEach(input => {
+      input.disabled = false;
+      input.required = true;
+    });
+
+  } else {
+    followUp.classList.add("hidden");
+
+    followUpInputs.forEach(input => {
+      input.checked = false;
+      input.required = false;
+      input.disabled = true;
+    });
+  }
+}
+
+document.getElementById("rsvpForm").addEventListener(
+  "submit", function(event) {
+    if (!this.reportValidity()) {
+      event.preventDefault();
+      return;
+    }
+  }
+);
+
+changePage(0);
+</script>
 
 </body>
 </html>
