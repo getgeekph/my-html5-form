@@ -786,6 +786,67 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* PARTY SIZE SELECTOR */
+
+.party-label {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #91a5b9;
+  margin: 5px 0 13px;
+  font-weight: 600;
+}
+
+.party-grid {
+  margin-bottom: 20px;
+}
+
+.guest-names {
+  background: rgba(255,255,255,.75);
+  border: 1px solid #e3eaf1;
+  border-radius: 12px;
+  padding: 17px;
+  margin-top: 15px;
+}
+
+.guest-names label {
+  display: block;
+  color: #527697;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.guest-names p {
+  color: #91a2b3;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 8px 0 12px;
+}
+
+.guest-names textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e1eaf2;
+  border-radius: 9px;
+  background: #fbfdff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: #506579;
+  outline: none;
+  resize: vertical;
+  transition: .3s;
+}
+
+.guest-names textarea:focus {
+  border-color: #83a8ca;
+  box-shadow: 0 0 0 3px rgba(114,155,192,.1);
+}
+
+.guest-names textarea::placeholder {
+  color: #bdc9d5;
+}
+
 </style>
 </head>
 
@@ -1038,63 +1099,100 @@ button {
 
       <!-- QUESTION 2 -->
 
-      <div class="question-card">
+      <!-- QUESTION 2: GUESTS -->
 
-        <div class="question-top">
+<div class="question-card">
 
-          <div class="question-number">02</div>
+  <div class="question-top">
 
-          <div class="question-heading">
+    <div class="question-number">02</div>
 
-            <small>YOUR COMPANY</small>
+    <div class="question-heading">
 
-            <h3>Will you be bringing a plus one?</h3>
+      <small>YOUR PARTY</small>
 
-            <p>We would love to know who will be celebrating with you.</p>
+      <h3>Who will be celebrating with you?</h3>
 
-          </div>
+      <p>
+        Kindly let us know how many will be joining.
+        Children are included in your total guest count.
+      </p>
 
-        </div>
+    </div>
 
+  </div>
 
-        <div class="choice-grid">
+  <!-- PARTY SIZE -->
 
-          <label class="choice">
+  <div class="party-label">
+    TOTAL NUMBER OF ATTENDEES
+  </div>
 
-            <input
-              type="radio"
-              name="Plus One"
-              value="Yes"
-              required>
+  <div class="choice-grid party-grid">
 
-            <span class="choice-icon">♧</span>
+    <label class="choice">
+      <input type="radio" name="Total Party Size" value="1" required>
+      <span class="choice-icon">♡</span>
+      <span class="choice-text">Just me</span>
+    </label>
 
-            <span class="choice-text">
-              Yes, bringing a plus one
-            </span>
+    <label class="choice">
+      <input type="radio" name="Total Party Size" value="2" required>
+      <span class="choice-icon">✧</span>
+      <span class="choice-text">2 persons</span>
+    </label>
 
-          </label>
+    <label class="choice">
+      <input type="radio" name="Total Party Size" value="3" required>
+      <span class="choice-icon">♧</span>
+      <span class="choice-text">3 persons</span>
+    </label>
 
+    <label class="choice">
+      <input type="radio" name="Total Party Size" value="4" required>
+      <span class="choice-icon">♡</span>
+      <span class="choice-text">4 persons</span>
+    </label>
 
-          <label class="choice">
+    <label class="choice">
+      <input type="radio" name="Total Party Size" value="5" required>
+      <span class="choice-icon">✧</span>
+      <span class="choice-text">5 persons</span>
+    </label>
 
-            <input
-              type="radio"
-              name="Plus One"
-              value="No"
-              required>
+    <label class="choice">
+      <input type="radio" name="Total Party Size" value="6 or more" required>
+      <span class="choice-icon">☆</span>
+      <span class="choice-text">6 or more</span>
+    </label>
 
-            <span class="choice-icon">♡</span>
+  </div>
 
-            <span class="choice-text">
-              No, just me
-            </span>
+  <!-- GUEST NAMES -->
 
-          </label>
+  <div class="guest-names">
 
-        </div>
+    <label for="guestNames">
+      NAMES OF ACCOMPANYING GUESTS
+    </label>
 
-      </div>
+    <p>
+      Please include the names of your companions,
+      including children. You may leave this blank
+      if attending alone.
+    </p>
+
+    <textarea
+      id="guestNames"
+      name="Accompanying Guest Names"
+      rows="3"
+      placeholder="Example: Maria, John, Baby James..."
+    ></textarea>
+
+  </div>
+
+</div>
+
 
 
       <!-- QUESTION 3 -->
@@ -1433,45 +1531,44 @@ continueButton.addEventListener("click", function() {
    RSVP PROGRESS
 =================================== */
 
-const form = document.getElementById("rsvpForm");
-
-const guestName = document.getElementById("guestName");
+/* UPDATED RSVP PROGRESS */
 
 function updateProgress() {
 
-  let completed = 0;
+let completed = 0;
 
-  if (guestName.value.trim()) {
+if (guestName.value.trim()) {
+  completed++;
+}
+
+const groups = [
+  "Baptism Rites",
+  "Total Party Size",
+  "Baptism Reception"
+];
+
+groups.forEach(group => {
+
+  if (form.querySelector(
+    `input[name="${group}"]:checked`
+  )) {
     completed++;
   }
 
-  const groups = [
-    "Baptism Rites",
-    "Plus One",
-    "Baptism Reception"
-  ];
+});
 
-  groups.forEach(group => {
+const percentage = Math.round(
+  (completed / 4) * 100
+);
 
-    if (form.querySelector(
-      `input[name="${group}"]:checked`
-    )) {
-      completed++;
-    }
+document.getElementById("progressFill")
+  .style.width = percentage + "%";
 
-  });
-
-  const percentage = Math.round(
-    (completed / 4) * 100
-  );
-
-  document.getElementById("progressFill")
-    .style.width = percentage + "%";
-
-  document.getElementById("progressText")
-    .textContent = percentage + "% COMPLETE";
+document.getElementById("progressText")
+  .textContent = percentage + "% COMPLETE";
 
 }
+
 
 form.addEventListener("input", updateProgress);
 form.addEventListener("change", updateProgress);
