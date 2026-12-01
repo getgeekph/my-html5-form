@@ -1527,51 +1527,59 @@ continueButton.addEventListener("click", function() {
 });
 
 
-/* ===================================
-   RSVP PROGRESS
-=================================== */
+/* RSVP PROGRESS INDICATOR */
 
-/* UPDATED RSVP PROGRESS */
+const form = document.getElementById("rsvpForm");
+
+const guestName = document.getElementById("guestName");
 
 function updateProgress() {
 
-let completed = 0;
+  const nameCompleted =
+    guestName.value.trim() !== "";
 
-if (guestName.value.trim()) {
-  completed++;
+  const ritesCompleted =
+    form.querySelector(
+      'input[name="Baptism Rites"]:checked'
+    ) !== null;
+
+  const partyCompleted =
+    form.querySelector(
+      'input[name="Total Party Size"]:checked'
+    ) !== null;
+
+  const receptionCompleted =
+    form.querySelector(
+      'input[name="Baptism Reception"]:checked'
+    ) !== null;
+
+  const completed = [
+    nameCompleted,
+    ritesCompleted,
+    partyCompleted,
+    receptionCompleted
+  ].filter(Boolean).length;
+
+  const percentage = Math.round(
+    (completed / 4) * 100
+  );
+
+  document.getElementById("progressFill")
+    .style.width = percentage + "%";
+
+  document.getElementById("progressText")
+    .textContent = percentage + "% COMPLETE";
+
 }
 
-const groups = [
-  "Baptism Rites",
-  "Total Party Size",
-  "Baptism Reception"
-];
-
-groups.forEach(group => {
-
-  if (form.querySelector(
-    `input[name="${group}"]:checked`
-  )) {
-    completed++;
-  }
-
-});
-
-const percentage = Math.round(
-  (completed / 4) * 100
-);
-
-document.getElementById("progressFill")
-  .style.width = percentage + "%";
-
-document.getElementById("progressText")
-  .textContent = percentage + "% COMPLETE";
-
-}
-
+/* UPDATE WHEN GUEST TYPES OR SELECTS */
 
 form.addEventListener("input", updateProgress);
 form.addEventListener("change", updateProgress);
+
+/* INITIALIZE */
+
+updateProgress();
 
 
 /* ===================================
