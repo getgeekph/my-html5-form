@@ -1,392 +1,1544 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Little Blessing | Baptism RSVP</title>
+<meta name="theme-color" content="#eaf2fb">
+
+<title>A Little Blessing | Digital Baptism Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
+:root {
+  --blue: #779bbc;
+  --deep: #527697;
+  --pale: #edf4fb;
+  --ivory: #fffdf8;
+  --gold: #c5a873;
+  --ink: #506579;
+  --line: #e5eaf0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
-  padding: 25px 15px;
-  font-family: Georgia, serif;
-  background: #edf5fc;
-  color: #42566b;
+  padding: 25px 12px 50px;
+  background:
+    radial-gradient(circle at 10% 10%, #fff 0%, transparent 35%),
+    radial-gradient(circle at 90% 75%, #d9e8f6 0%, transparent 40%),
+    #eaf2fb;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
 }
 
-.container {
-  max-width: 560px;
-  margin: auto;
-  background: #fff;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 8px 30px rgba(74,115,155,.12);
-}
-
-.hero {
-  text-align: center;
-  padding: 38px 20px 25px;
-  background: linear-gradient(145deg,#d9edff,#f7fbff);
-}
-
-.hero .stars {
-  font-size: 27px;
-  color: #85acd2;
-}
-
-.hero h1 {
-  font-size: 30px;
-  color: #5988b5;
-  font-weight: normal;
-  margin: 15px 0 8px;
-}
-
-.hero p {
-  font-style: italic;
-  line-height: 1.7;
-  margin: 8px 0;
-}
-
-.content {
-  padding: 25px;
-}
-
-.section-title {
-  color: #5988b5;
-  font-size: 22px;
-  text-align: center;
-  font-weight: normal;
-  margin: 8px 0 20px;
-}
-
-.invitation {
-  text-align: center;
-  padding: 18px;
-  background: #f5f9fd;
-  border-radius: 14px;
-  margin-bottom: 25px;
-}
-
-.invitation img {
-  width: 100%;
-  max-height: 620px;
-  object-fit: contain;
-  border-radius: 8px;
-  background: white;
-}
-
-.page-controls {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  align-items: center;
-  margin-top: 15px;
-}
-
-.page-controls button {
-  width: auto;
-  padding: 9px 16px;
-  margin: 0;
-}
-
-.page-number {
-  font-size: 13px;
-  color: #6689aa;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin: 20px 0 10px;
-}
-
-input[type="text"] {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #d1e1ef;
-  border-radius: 9px;
-  font-size: 16px;
-  background: #fbfdff;
-}
-
-.question {
-  background: #f5f9fd;
-  padding: 17px;
-  border-radius: 12px;
-  margin-top: 20px;
-}
-
-.question label {
-  margin-top: 0;
-  line-height: 1.5;
-}
-
-.option {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 13px 0;
-  font-family: Arial, sans-serif;
-  font-weight: normal;
-  cursor: pointer;
-}
-
-.option input {
-  accent-color: #699ac7;
-  width: 18px;
-  height: 18px;
+button, input {
+  font: inherit;
 }
 
 button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 9px;
-  background: #78a7d1;
-  color: white;
-  font-size: 16px;
   cursor: pointer;
-  margin-top: 20px;
-}
-
-button:hover {
-  background: #598ab7;
-}
-
-.submit-btn {
-  background: #598ab7;
-  font-weight: bold;
-  letter-spacing: .5px;
-}
-
-.footer {
-  text-align: center;
-  background: #edf5fc;
-  padding: 23px;
-  color: #7395b3;
-  font-style: italic;
-  line-height: 1.7;
 }
 
 .hidden {
   display: none !important;
 }
 
-@media(max-width:400px) {
-  .hero h1 { font-size: 25px; }
-  .content { padding: 18px; }
+/* BACKGROUND DECORATIONS */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.star {
+  position: absolute;
+  color: #9db9d5;
+  opacity: .5;
+  animation: float 6s ease-in-out infinite;
+}
+
+.star:nth-child(1) {
+  top: 12%;
+  left: 8%;
+  font-size: 24px;
+}
+
+.star:nth-child(2) {
+  top: 27%;
+  right: 9%;
+  font-size: 17px;
+  animation-delay: 2s;
+}
+
+.star:nth-child(3) {
+  bottom: 17%;
+  left: 12%;
+  font-size: 20px;
+  animation-delay: 1s;
+}
+
+.star:nth-child(4) {
+  bottom: 10%;
+  right: 9%;
+  font-size: 28px;
+  animation-delay: 3s;
+}
+
+/* MAIN WRAPPER */
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  background: var(--ivory);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 20px 70px rgba(76,110,145,.15);
+  animation: fadeUp 1s ease both;
+}
+
+/* INTRO */
+
+.top-intro {
+  text-align: center;
+  padding: 35px 20px 15px;
+}
+
+.top-intro small {
+  letter-spacing: 4px;
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.top-intro p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  color: var(--deep);
+  margin: 12px 0 0;
+  font-style: italic;
+}
+
+/* BOOK AREA */
+
+.book-section {
+  padding: 25px 20px 45px;
+  text-align: center;
+}
+
+.book-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 31px;
+  font-weight: 500;
+  color: var(--deep);
+  margin: 0 0 8px;
+}
+
+.book-subheading {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #91a4b7;
+  margin-bottom: 35px;
+}
+
+/* BOOK STAGE */
+
+.book-stage {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+  perspective: 1600px;
+  padding: 5px 0 18px;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.78;
+  max-height: 580px;
+  margin: auto;
+  background: #fff;
+  border-radius: 5px 13px 13px 5px;
+  box-shadow:
+    8px 10px 0 #d4e1ed,
+    12px 15px 0 #c6d6e5,
+    18px 24px 35px rgba(68,102,139,.2);
+  overflow: visible;
+}
+
+/* INVITATION PAGE */
+
+.book-page {
+  position: absolute;
+  inset: 0;
+  background: white;
+  border-radius: 5px 13px 13px 5px;
+  overflow: hidden;
+  transform-origin: left center;
+  transition: transform .48s ease, opacity .3s ease;
+  backface-visibility: hidden;
+  box-shadow: inset 4px 0 8px rgba(70,90,120,.07);
+}
+
+.book-page.turning {
+  transform: rotateY(-85deg);
+  opacity: .25;
+}
+
+.book-page.turning-back {
+  transform: rotateY(85deg);
+  opacity: .25;
+}
+
+.book-page img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: white;
+}
+
+/* COVER */
+
+.book-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 5px 13px 13px 5px;
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(.68,-.15,.25,1);
+  backface-visibility: hidden;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, rgba(255,255,255,.6), transparent 65%),
+    linear-gradient(145deg,#d9eafb,#eff5fc 55%,#c9ddef);
+  border: 2px solid #fff;
+  box-shadow: inset 0 0 0 8px rgba(255,255,255,.35);
+}
+
+.book-cover.open {
+  transform: rotateY(-155deg);
+  pointer-events: none;
+}
+
+.cover-inner {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(190,157,102,.65);
+  border-radius: 4px 10px 10px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.cover-stars {
+  font-size: 23px;
+  letter-spacing: 8px;
+  color: var(--gold);
+  animation: twinkle 3s infinite;
+}
+
+.cover-title {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--deep);
+  font-size: clamp(32px,7vw,46px);
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 25px 0 15px;
+}
+
+.cover-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #7e9ab6;
+  font-size: 20px;
+}
+
+.cover-ornament {
+  font-size: 32px;
+  color: var(--gold);
+  margin: 22px 0;
+}
+
+.open-button {
+  background: rgba(255,255,255,.8);
+  color: var(--deep);
+  border: 1px solid rgba(192,163,111,.7);
+  padding: 14px 27px;
+  border-radius: 40px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 20px;
+  transition: .3s;
+  box-shadow: 0 5px 15px rgba(70,100,130,.08);
+}
+
+.open-button:hover {
+  background: white;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(70,100,130,.15);
+}
+
+/* BOOK NAVIGATION */
+
+.book-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 38px;
+  flex-wrap: wrap;
+}
+
+.book-navigation button {
+  border: 1px solid #dce6f0;
+  background: white;
+  color: var(--deep);
+  padding: 12px 19px;
+  border-radius: 30px;
+  font-size: 11px;
+  transition: .3s;
+}
+
+.book-navigation button:hover:not(:disabled) {
+  background: var(--blue);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.book-navigation button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.book-page-count {
+  font-size: 10px;
+  color: #8ea2b7;
+  letter-spacing: 2px;
+  min-width: 65px;
+}
+
+.continue-button {
+  background: var(--deep) !important;
+  color: white !important;
+  border-color: var(--deep) !important;
+  padding: 13px 22px !important;
+}
+
+/* CHAPTER TRANSITION */
+
+.chapter-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--gold);
+  padding: 0 35px;
+}
+
+.chapter-divider::before,
+.chapter-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #e5eaf0;
+}
+
+/* RSVP CHAPTER */
+
+.rsvp-section {
+  padding: 50px 27px;
+  animation: fadeUp .8s ease both;
+}
+
+.chapter-label {
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+
+.rsvp-heading {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 43px;
+  color: var(--deep);
+  margin: 0;
+}
+
+.rsvp-subtitle {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: #8ba2b8;
+  margin: 10px 0 30px;
+  line-height: 1.5;
+}
+
+/* GUEST NAME */
+
+.name-card {
+  padding: 23px;
+  border: 1px solid #e6ebf0;
+  background: #fff;
+  border-radius: 15px;
+  margin-bottom: 23px;
+}
+
+.name-card label {
+  display: block;
+  font-size: 11px;
+  color: var(--deep);
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.name-card input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #dce5ee;
+  padding: 12px 2px;
+  outline: none;
+  font-size: 14px;
+  color: var(--ink);
+  background: transparent;
+  transition: .3s;
+}
+
+.name-card input:focus {
+  border-color: var(--blue);
+}
+
+.name-card input::placeholder {
+  color: #bdc9d5;
+}
+
+/* QUESTION CARDS */
+
+.question-card {
+  position: relative;
+  background: linear-gradient(145deg,#f7faff,#edf4fb);
+  border: 1px solid #e2eaf2;
+  border-radius: 17px;
+  padding: 22px;
+  margin-top: 17px;
+  transition: .35s;
+  overflow: hidden;
+}
+
+.question-card:focus-within {
+  border-color: #a9c2da;
+  box-shadow: 0 8px 25px rgba(88,130,170,.1);
+}
+
+.question-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.question-number {
+  min-width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #dce7f1;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+}
+
+.question-heading {
+  flex: 1;
+}
+
+.question-heading small {
+  display: block;
+  color: #a1b2c3;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.question-heading h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--deep);
+  margin: 0;
+}
+
+.question-heading p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #8b9eaf;
+  margin: 7px 0 0;
+}
+
+/* CHOICE TILES */
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  text-align: center;
+  min-height: 105px;
+  padding: 14px 8px;
+  background: white;
+  border: 1px solid #e3eaf1;
+  border-radius: 13px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.choice:hover {
+  border-color: #a7bfd8;
+  transform: translateY(-3px);
+}
+
+.choice:has(input:checked) {
+  background: linear-gradient(145deg,#e3effa,#f7faff);
+  border: 1px solid #81a5c8;
+  box-shadow: 0 5px 17px rgba(94,137,177,.12);
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.choice-icon {
+  font-size: 25px;
+  color: var(--gold);
+  transition: .3s;
+}
+
+.choice:has(input:checked) .choice-icon {
+  transform: scale(1.18);
+}
+
+.choice-text {
+  color: #647f98;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.choice:has(input:checked) .choice-text {
+  color: var(--deep);
+}
+
+.choice:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* PROGRESS */
+
+.progress-area {
+  margin: 32px 0 10px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #91a5b9;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 5px;
+  background: #e9eef4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#91b2d1,#c6a975);
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+/* SUBMIT */
+
+.submit-button {
+  width: 100%;
+  padding: 18px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#83a8ca,#5e86ad);
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-top: 25px;
+  box-shadow: 0 9px 22px rgba(84,127,170,.2);
+  transition: .3s;
+}
+
+.submit-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 26px rgba(84,127,170,.3);
+}
+
+.submit-button:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+
+.error-message {
+  color: #b45c5c;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+/* SUCCESS */
+
+.success-screen {
+  text-align: center;
+  padding: 50px 15px;
+  animation: fadeUp .8s ease both;
+}
+
+.success-circle {
+  height: 85px;
+  width: 85px;
+  margin: auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #eaf3fb;
+  color: var(--gold);
+  font-size: 35px;
+  animation: pop .7s ease both;
+}
+
+.success-screen h2 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--deep);
+  font-size: 43px;
+  font-weight: 500;
+}
+
+.success-screen p {
+  color: #8498ab;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.success-name {
+  color: var(--deep);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  margin-top: 15px;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(145deg,#eaf2fa,#f6f9fc);
+  color: #829ab2;
+  font-size: 11px;
+  line-height: 2;
+}
+
+.footer-heart {
+  font-size: 21px;
+  color: var(--gold);
+  margin: 10px 0;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: .5; transform: scale(.9); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes pop {
+  from { transform: scale(.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* MOBILE */
+
+@media(max-width:480px) {
+
+  body {
+    padding: 10px 7px 30px;
+  }
+
+  .container {
+    border-radius: 19px;
+  }
+
+  .top-intro {
+    padding-top: 30px;
+  }
+
+  .book-section {
+    padding: 20px 16px 35px;
+  }
+
+  .book-stage {
+    max-width: 350px;
+  }
+
+  .book {
+    max-height: 490px;
+  }
+
+  .book-navigation {
+    gap: 8px;
+  }
+
+  .book-navigation button {
+    padding: 11px 13px;
+    font-size: 10px;
+  }
+
+  .rsvp-section {
+    padding: 40px 16px;
+  }
+
+  .rsvp-heading {
+    font-size: 37px;
+  }
+
+  .question-card {
+    padding: 17px;
+  }
+
+  .question-heading h3 {
+    font-size: 22px;
+  }
+
+  .choice {
+    min-height: 105px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- FLOATING STARS -->
+
+<div class="sky" aria-hidden="true">
+  <span class="star">✧</span>
+  <span class="star">☆</span>
+  <span class="star">✧</span>
+  <span class="star">♡</span>
+</div>
+
+
 <div class="container">
 
-  <header class="hero">
-    <div class="stars">✧ ☆ ✧</div>
-    <h1>A Little Blessing from Heaven</h1>
-    <p>Celebrating a beautiful beginning</p>
-    <p>With love, we invite you to celebrate<br>
-    our little boy's Baptism Day.</p>
-    <div class="stars">♡</div>
+  <!-- INTRO -->
+
+  <header class="top-intro">
+    <small>A SPECIAL DAY • A BEAUTIFUL BLESSING</small>
+    <p>A little story of love and faith...</p>
   </header>
 
-  <main class="content">
 
-    <h2 class="section-title">Our Special Invitation</h2>
+  <!-- CHAPTER 1: DIGITAL INVITATION BOOK -->
 
-    <div class="invitation">
-      <img id="invitationImage"
-           src="invitation-page-1.jpg"
-           alt="Baptism invitation page 1">
+  <section class="book-section" id="bookSection">
 
-      <div class="page-controls">
-        <button type="button" id="prevPage"
-                onclick="changePage(-1)">← Previous</button>
+    <h1 class="book-heading">The Little Book of Blessings</h1>
 
-        <span class="page-number" id="pageNumber">
-          Page 1 of 2
-        </span>
-
-        <button type="button" id="nextPage"
-                onclick="changePage(1)">Next →</button>
-      </div>
-    </div>
-
-    <h2 class="section-title">Kindly RSVP</h2>
-
-    <p style="text-align:center;line-height:1.7">
-      Your presence will make this special day
-      even more meaningful. Please let us know
-      if you can join us.
+    <p class="book-subheading">
+      A special invitation, lovingly made just for you
     </p>
 
-    <form id="rsvpForm"
-          action="https://formspree.io/f/mppdgkyr"
-          method="POST">
 
-      <input type="hidden" name="_subject"
-             value="New Baptism RSVP">
+    <div class="book-stage">
 
-      <label for="guestName">Your Full Name</label>
+      <div class="book" id="book">
 
-      <input type="text"
-             id="guestName"
-             name="Guest Name"
-             placeholder="Enter your full name"
-             required>
+        <!-- INVITATION PAGE -->
 
-      <div class="question">
+        <div class="book-page" id="bookPage">
 
-        <label>Will you attend the Baptism Rites (09:00 AM)?</label>
-
-        <label class="option">
-          <input type="radio"
-                 name="Baptism Rites"
-                 value="Yes"
-                 required
-                 onchange="handleRites()">
-          Yes, I'll be there!
-        </label>
-
-        <label class="option">
-          <input type="radio"
-                 name="Baptism Rites"
-                 value="No"
-                 onchange="handleRites()">
-          Sorry, I won't be able to attend.
-        </label>
-
-      </div>
-
-      <div id="followUp" class="hidden">
-
-        <div class="question">
-
-          <label>Will you be bringing a plus one?</label>
-
-          <label class="option">
-            <input type="radio"
-                   name="Plus One"
-                   value="Yes">
-            Yes
-          </label>
-
-          <label class="option">
-            <input type="radio"
-                   name="Plus One"
-                   value="No">
-            No
-          </label>
+          <img
+            id="invitationImage"
+            src="invitation-page-1.jfif"
+            alt="Baptism invitation page 1">
 
         </div>
 
-        <div class="question">
 
-          <label>Will you attend the Baptism Reception (10:00 AM onwards)?</label>
+        <!-- BOOK COVER -->
 
-          <label class="option">
-            <input type="radio"
-                   name="Baptism Reception"
-                   value="Yes">
-            Yes, see you at the reception!
-          </label>
+        <div class="book-cover" id="bookCover">
 
-          <label class="option">
-            <input type="radio"
-                   name="Baptism Reception"
-                   value="No">
-            No, I can only attend the rites.
-          </label>
+          <div class="cover-inner">
+
+            <div class="cover-stars">✧ ☆ ✧</div>
+
+            <div class="cover-title">
+              A Little Blessing<br>
+              from Heaven
+            </div>
+
+            <div class="cover-subtitle">
+              Celebrating a beautiful beginning
+            </div>
+
+            <div class="cover-ornament">♡</div>
+
+            <div style="
+              font-family:'Cormorant Garamond',serif;
+              color:#819bb5;
+              font-size:17px;
+              line-height:1.6;">
+              A special day awaits...
+            </div>
+
+            <button
+              type="button"
+              class="open-button"
+              id="openBook">
+              OPEN YOUR INVITATION ✧
+            </button>
+
+            <div style="
+              position:absolute;
+              bottom:18px;
+              color:#a2b6c9;
+              font-size:9px;
+              letter-spacing:3px;">
+              WITH LOVE & BLESSINGS
+            </div>
+
+          </div>
 
         </div>
 
       </div>
 
-      <button type="submit" class="submit-btn">
-        SUBMIT MY RSVP ♡
+    </div>
+
+
+    <!-- BOOK NAVIGATION -->
+
+    <div class="book-navigation" id="bookNavigation">
+
+      <button
+        type="button"
+        id="prevPage"
+        disabled>
+        ← Previous
       </button>
+
+      <span class="book-page-count" id="pageCount">
+        01 / 03
+      </span>
+
+      <button
+        type="button"
+        id="nextPage"
+        disabled>
+        Turn Page →
+      </button>
+
+      <button
+        type="button"
+        class="continue-button hidden"
+        id="continueRSVP">
+        CONTINUE TO RSVP ♡
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <div class="chapter-divider">✧</div>
+
+
+  <!-- CHAPTER 2: RSVP -->
+
+  <section class="rsvp-section hidden" id="rsvpSection">
+
+    <div class="chapter-label">
+      CHAPTER TWO • YOUR KIND RESPONSE
+    </div>
+
+    <h2 class="rsvp-heading">
+      Kindly RSVP
+    </h2>
+
+    <p class="rsvp-subtitle">
+      It would mean so much to celebrate<br>
+      this beautiful day with you.
+    </p>
+
+
+    <form
+      id="rsvpForm"
+      action="https://formspree.io/f/mppdgkyr"
+      method="POST">
+
+      <input
+        type="hidden"
+        name="_subject"
+        value="New Baptism RSVP">
+
+
+      <!-- GUEST NAME -->
+
+      <div class="name-card">
+
+        <label for="guestName">
+          YOUR NAME
+        </label>
+
+        <input
+          type="text"
+          id="guestName"
+          name="Guest Name"
+          placeholder="Kindly enter your full name"
+          autocomplete="name"
+          required>
+
+      </div>
+
+
+      <!-- QUESTION 1 -->
+
+      <div class="question-card">
+
+        <div class="question-top">
+
+          <div class="question-number">01</div>
+
+          <div class="question-heading">
+
+            <small>THE CELEBRATION</small>
+
+            <h3>Will you be joining us for the Baptism Rites?</h3>
+
+            <p>09:00 AM • Baptism Ceremony</p>
+
+          </div>
+
+        </div>
+
+
+        <div class="choice-grid">
+
+          <label class="choice">
+
+            <input
+              type="radio"
+              name="Baptism Rites"
+              value="Yes"
+              required>
+
+            <span class="choice-icon">♡</span>
+
+            <span class="choice-text">
+              Joyfully Accept
+            </span>
+
+          </label>
+
+
+          <label class="choice">
+
+            <input
+              type="radio"
+              name="Baptism Rites"
+              value="No"
+              required>
+
+            <span class="choice-icon">✧</span>
+
+            <span class="choice-text">
+              Regretfully Decline
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+      <!-- QUESTION 2 -->
+
+      <div class="question-card">
+
+        <div class="question-top">
+
+          <div class="question-number">02</div>
+
+          <div class="question-heading">
+
+            <small>YOUR COMPANY</small>
+
+            <h3>Will you be bringing a plus one?</h3>
+
+            <p>We would love to know who will be celebrating with you.</p>
+
+          </div>
+
+        </div>
+
+
+        <div class="choice-grid">
+
+          <label class="choice">
+
+            <input
+              type="radio"
+              name="Plus One"
+              value="Yes"
+              required>
+
+            <span class="choice-icon">♧</span>
+
+            <span class="choice-text">
+              Yes, bringing a plus one
+            </span>
+
+          </label>
+
+
+          <label class="choice">
+
+            <input
+              type="radio"
+              name="Plus One"
+              value="No"
+              required>
+
+            <span class="choice-icon">♡</span>
+
+            <span class="choice-text">
+              No, just me
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+      <!-- QUESTION 3 -->
+
+      <div class="question-card">
+
+        <div class="question-top">
+
+          <div class="question-number">03</div>
+
+          <div class="question-heading">
+
+            <small>THE FELLOWSHIP</small>
+
+            <h3>Will you join us for the Baptism Reception?</h3>
+
+            <p>10:00 AM onwards • Let us continue the celebration!</p>
+
+          </div>
+
+        </div>
+
+
+        <div class="choice-grid">
+
+          <label class="choice">
+
+            <input
+              type="radio"
+              name="Baptism Reception"
+              value="Yes"
+              required>
+
+            <span class="choice-icon">✧</span>
+
+            <span class="choice-text">
+              Happily Joining
+            </span>
+
+          </label>
+
+
+          <label class="choice">
+
+            <input
+              type="radio"
+              name="Baptism Reception"
+              value="No"
+              required>
+
+            <span class="choice-icon">♡</span>
+
+            <span class="choice-text">
+              Unable to Attend
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+      <!-- PROGRESS -->
+
+      <div class="progress-area">
+
+        <div class="progress-info">
+          <span>YOUR RSVP PROGRESS</span>
+          <span id="progressText">0% COMPLETE</span>
+        </div>
+
+        <div class="progress-track">
+
+          <div
+            class="progress-fill"
+            id="progressFill">
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- SUBMIT -->
+
+      <button
+        type="submit"
+        class="submit-button"
+        id="submitButton">
+        SEND MY RESPONSE ♡
+      </button>
+
+      <div
+        class="error-message"
+        id="formError"
+        role="alert">
+      </div>
 
     </form>
 
-  </main>
+
+    <!-- SUCCESS SCREEN -->
+
+    <div
+      class="success-screen hidden"
+      id="successScreen"
+      role="status"
+      aria-live="polite">
+
+      <div class="success-circle">♡</div>
+
+      <h2>Thank You!</h2>
+
+      <div class="success-name" id="successName"></div>
+
+      <p>
+        Your response has been received.<br>
+        Thank you for taking the time to let us know.
+      </p>
+
+      <p>
+        We are truly grateful to have you<br>
+        as part of this beautiful celebration.
+      </p>
+
+      <div style="
+        color:#c5a873;
+        font-size:20px;
+        margin-top:25px;">
+        ✧ ─── ♡ ─── ✧
+      </div>
+
+      <p style="
+        font-family:'Cormorant Garamond',serif;
+        font-size:19px;
+        font-style:italic;">
+        With love and blessings
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
 
   <footer class="footer">
-    Thank you for being part of our little boy's
-    special day!<br>
-    With love and blessings ♡
+
+    A LITTLE BLESSING FROM HEAVEN
+
+    <div class="footer-heart">♡</div>
+
+    Thank you for being part of our<br>
+    little boy's special day.
+
+    <div style="
+      margin-top:12px;
+      letter-spacing:2px;
+      font-size:9px;">
+      MADE WITH LOVE
+    </div>
+
   </footer>
 
 </div>
 
+
 <script>
+
+/* ===================================
+   DIGITAL BOOK OPENING
+=================================== */
+
+const cover = document.getElementById("bookCover");
+const openBook = document.getElementById("openBook");
+
+const bookNavigation =
+  document.getElementById("bookNavigation");
+
+const prevButton =
+  document.getElementById("prevPage");
+
+const nextButton =
+  document.getElementById("nextPage");
+
+const pageCount =
+  document.getElementById("pageCount");
+
+const invitationImage =
+  document.getElementById("invitationImage");
+
+const bookPage =
+  document.getElementById("bookPage");
+
+const continueButton =
+  document.getElementById("continueRSVP");
+
 let currentPage = 1;
+let bookOpened = false;
+let isTurning = false;
+
+const invitationPages = [
+  "invitation-page-1.jfif",
+  "invitation-page-2.jfif",
+  "invitation-page-3.jfif"
+];
+
+
+/* PRELOAD INVITATION IMAGES */
+
+invitationPages.forEach(src => {
+  const img = new Image();
+  img.src = src;
+});
+
+
+/* OPEN THE BOOK */
+
+openBook.addEventListener("click", function() {
+
+  if (bookOpened) return;
+
+  bookOpened = true;
+
+  cover.classList.add("open");
+
+  setTimeout(() => {
+    cover.style.display = "none";
+    updateNavigation();
+  }, 1000);
+
+});
+
+
+/* PAGE NAVIGATION */
+
+function updateNavigation() {
+
+  pageCount.textContent =
+    "0" + currentPage + " / 03";
+
+  prevButton.disabled =
+    currentPage === 1 || isTurning;
+
+  nextButton.disabled =
+    currentPage === 2 || isTurning;
+
+    nextButton.disabled =
+    currentPage === 3 || isTurning;  
+
+  if (currentPage === 3) {
+    nextButton.classList.add("hidden");
+    continueButton.classList.remove("hidden");
+  } else {
+    nextButton.classList.remove("hidden");
+    continueButton.classList.add("hidden");
+  }
+
+}
+
 
 function changePage(direction) {
-  currentPage += direction;
 
-  if (currentPage < 1) currentPage = 1;
-  if (currentPage > 2) currentPage = 2;
+  if (!bookOpened || isTurning) return;
 
-  document.getElementById("invitationImage").src =
-    currentPage === 1
-      ? "invitation-page-1.jpg"
-      : "invitation-page-2.jpg";
+  const newPage = currentPage + direction;
 
-  document.getElementById("invitationImage").alt =
-    "Baptism invitation page " + currentPage;
+  if (newPage < 1 || newPage > 3) return;
 
-  document.getElementById("pageNumber").textContent =
-    "Page " + currentPage + " of 2";
+  isTurning = true;
 
-  document.getElementById("prevPage").disabled =
-    currentPage === 1;
+  prevButton.disabled = true;
+  nextButton.disabled = true;
 
-  document.getElementById("nextPage").disabled =
-    currentPage === 2;
-}
-
-function handleRites() {
-  const answer = document.querySelector(
-    'input[name="Baptism Rites"]:checked'
-  ).value;
-
-  const followUp = document.getElementById("followUp");
-  const followUpInputs = followUp.querySelectorAll("input");
-
-  if (answer === "Yes") {
-    followUp.classList.remove("hidden");
-
-    followUpInputs.forEach(input => {
-      input.disabled = false;
-      input.required = true;
-    });
-
+  if (direction === 1) {
+    bookPage.classList.add("turning");
   } else {
-    followUp.classList.add("hidden");
-
-    followUpInputs.forEach(input => {
-      input.checked = false;
-      input.required = false;
-      input.disabled = true;
-    });
+    bookPage.classList.add("turning-back");
   }
+
+  setTimeout(() => {
+
+    currentPage = newPage;
+
+    invitationImage.src =
+      invitationPages[currentPage - 1];
+
+    invitationImage.alt =
+      "Baptism invitation page " + currentPage;
+
+    bookPage.classList.remove(
+      "turning",
+      "turning-back"
+    );
+
+    isTurning = false;
+
+    updateNavigation();
+
+  }, 450);
+
 }
 
-document.getElementById("rsvpForm").addEventListener(
-  "submit", function(event) {
-    if (!this.reportValidity()) {
-      event.preventDefault();
-      return;
-    }
-  }
-);
 
-changePage(0);
+prevButton.addEventListener("click", () => {
+  changePage(-1);
+});
+
+nextButton.addEventListener("click", () => {
+  changePage(1);
+});
+
+
+/* CONTINUE TO RSVP */
+
+continueButton.addEventListener("click", function() {
+
+  const rsvp = document.getElementById("rsvpSection");
+
+  rsvp.classList.remove("hidden");
+
+  setTimeout(() => {
+
+    rsvp.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }, 100);
+
+});
+
+
+/* ===================================
+   RSVP PROGRESS
+=================================== */
+
+const form = document.getElementById("rsvpForm");
+
+const guestName = document.getElementById("guestName");
+
+function updateProgress() {
+
+  let completed = 0;
+
+  if (guestName.value.trim()) {
+    completed++;
+  }
+
+  const groups = [
+    "Baptism Rites",
+    "Plus One",
+    "Baptism Reception"
+  ];
+
+  groups.forEach(group => {
+
+    if (form.querySelector(
+      `input[name="${group}"]:checked`
+    )) {
+      completed++;
+    }
+
+  });
+
+  const percentage = Math.round(
+    (completed / 4) * 100
+  );
+
+  document.getElementById("progressFill")
+    .style.width = percentage + "%";
+
+  document.getElementById("progressText")
+    .textContent = percentage + "% COMPLETE";
+
+}
+
+form.addEventListener("input", updateProgress);
+form.addEventListener("change", updateProgress);
+
+
+/* ===================================
+   FORM SUBMISSION
+=================================== */
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  const button =
+    document.getElementById("submitButton");
+
+  const error =
+    document.getElementById("formError");
+
+  const submitName = guestName.value.trim();
+
+  button.disabled = true;
+  button.textContent = "SENDING YOUR RESPONSE...";
+  error.textContent = "";
+
+  try {
+
+    const response = await fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Submission unsuccessful.");
+    }
+
+    document.getElementById("successName")
+      .textContent = "Dear " + submitName + ",";
+
+    form.classList.add("hidden");
+
+    document.getElementById("successScreen")
+      .classList.remove("hidden");
+
+    document.getElementById("successScreen")
+      .scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+  } catch (err) {
+
+    error.textContent =
+      "We couldn't send your response. Please check your internet connection and try again.";
+
+    button.disabled = false;
+    button.textContent = "SEND MY RESPONSE ♡";
+
+  }
+
+});
+
 </script>
 
 </body>
